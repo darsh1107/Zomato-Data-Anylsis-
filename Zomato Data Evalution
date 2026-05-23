@@ -1,0 +1,56 @@
+**ZOMATO PROJECT **
+
+What type of resturant do the majority of customer order from ?
+
+How Many Votes has each type of resturant recived from ?
+
+What are the ratings majority of resturant recived ?
+
+Zomato has observed that most couples ordered online ? What are their average spending on each order ?
+
+Which mode ( ONLINE / OFFLINE) Recived most number of rating ?
+
+Which type of resturants recived more offline orders, so that Zomato can provide those customers with some good offers?
+
+
+[ ] 
+
+ZOMATO EVALUTION  
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns 
+dataframe = pd.read_csv("Zomato data .csv")
+print(dataframe) 
+def handleRate(value):
+  value = str(value).split('/')
+  value = value[0];
+  return float [value]
+  dataframe['rate']= dataframe['rate'].apply(handleRate)
+  print(dataframe) 
+  dataframe.info() 
+  sns.countplot(x=dataframe['listed_in(type)'])
+  plt.xlabel("types of resturant", c= 'green', size = 30)
+  plt.ylabel("count",c="red", size = 20) 
+  grouped_data = dataframe.groupby('listed_in(type)')['votes'].sum()
+  result = pd.DataFrame({'votes': grouped_data})
+  plt.plot(result,c="purple",marker="o")
+  plt.xlabel("Types of Resturants",c= "red",size = 20)
+  plt.ylabel("votes")
+  plt.ylabel("Votes",c="red",size=30) 
+  plt.hist(dataframe['rate'],bins=5)
+  plt.title("rating distribution")
+  plt.show() 
+  couple_data = dataframe['approx_cost(for two people)']
+  sns.countplot(x=couple_data)
+  plt.show() 
+  plt.figure(figsize=(8,8))
+  sns.boxplot(x='online_order',y='rate',data=dataframe)
+  plt.show() 
+  pivot_table_data = dataframe.pivot_table(index='listed_in(type)', columns='online_order', aggfunc='size', fill_value=0)
+  sns.heatmap(pivot_table_data, annot=True, cmap='YlGnBu', fmt='d')
+  plt.xlabel("Online Order")
+  plt.ylabel("listed in (Type)")
+  plt.show()
+
